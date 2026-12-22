@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git pasa de la 2.56 a la 2.98 para avisar que se acerca la 3.0 · CuyNoticias</title>
+<meta name="description" content="El salto de 41 números es a propósito. La versión también devuelve al reflog sus plazos correctos.">
+
+<meta name="theme-color" content="#1f45c4">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="CuyNoticias">
+<meta property="og:title" content="Git pasa de la 2.56 a la 2.98 para avisar que se acerca la 3.0 · CuyNoticias">
+<meta property="og:description" content="El salto de 41 números es a propósito. La versión también devuelve al reflog sus plazos correctos.">
+<link rel="canonical" href="https://noticias.cuycoders.dev/noticias/git-2-98/">
+<meta property="og:url" content="https://noticias.cuycoders.dev/noticias/git-2-98/">
+<meta property="og:image" content="https://noticias.cuycoders.dev/imagenes/git-2-98.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../recursos/cuycoders-192.png">
+<link rel="stylesheet" href="../../recursos/estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header>
+<div class="cinta"><div class="ancho"><span>Martes 22 de diciembre de 2026</span><span><a href="https://cuycoders.dev/">Un proyecto de CuyCoders</a><a href="https://www.tiktok.com/@cuycoders">TikTok</a></span></div></div>
+<div class="ancho titulo"><a class="logo" href="../../index.html" aria-label="CuyNoticias, portada"><img src="../../recursos/cuycoders-192.png" width="192" height="192" alt=""><span><b>Cuy</b> Noticias</span></a><p>Programación e inteligencia artificial, con la fuente a la vista</p></div>
+</header>
+<nav class="menu" aria-label="Secciones"><div class="ancho"><ul><li><a href="../../index.html">Portada</a></li><li><a href="../../seccion/inteligencia-artificial/index.html">Inteligencia artificial</a></li><li><a href="../../seccion/herramientas/index.html">Herramientas</a></li><li><a href="../../seccion/seguridad/index.html">Seguridad</a></li><li><a href="../../seccion/codigo-abierto/index.html" aria-current="page">Código abierto</a></li><li><a href="../../index.html#podcast">Podcast</a></li></ul></div></nav>
+<main id="contenido" class="ancho articulo"><article>
+<p class="miga"><a href="../../index.html">Portada</a> / <a href="../../seccion/codigo-abierto/index.html">Código abierto</a></p>
+<h1>Git pasa de la 2.56 a la 2.98 para avisar que se acerca la 3.0</h1>
+<p class="bajada">El salto de 41 números es a propósito. La versión también devuelve al reflog sus plazos correctos.</p>
+<div class="firma"><span>Por <b>CuyNoticias</b></span><span><time datetime="2026-12-21">21 de diciembre de 2026</time> · 2 min de lectura</span></div>
+<figure class="foto"><img src="../../imagenes/git-2-98.jpg" width="1600" height="1000" alt="Vías de tren que se separan y se vuelven a unir al atardecer, vistas desde el aire"><figcaption>Imagen generada con IA</figcaption></figure>
+<div class="cuerpo"><p>Git publicó la versión 2.98 y se saltó 41 números a propósito, porque la rama anterior era la 2.56. Es la forma de avisar que se acerca <span class="junto">Git 3.0</span>, prevista para 2027 y con cambios que pueden afectar a otras herramientas.</p>
+<p>La 2.98 también corrige un descuido que venía de la 2.50. Dos plazos del reflog, el registro que ayuda a recuperar trabajo perdido, estaban intercambiados, y algunas entradas podían borrarse a los 30 días en vez de a los 90. Además, Julia Evans escribió una guía sobre conflictos y, de paso, corrigió un consejo de git status. Participaron 161 personas, 83 de ellas por primera vez.</p>
+<section><h2>Qué cambia en el día a día</h2><ul class="puntos"><li><code>git blame</code> ya lee el archivo <code>.git-blame-ignore-revs</code> sin configurar nada. Así se salta los commits que únicamente cambiaron el formato.</li><li><code>git log --follow</code> vuelve a ser rápido. En una prueba con el código de Linux, la 2.56 lo había llevado de unos 28 segundos a casi 7 minutos.</li><li><code>git history squash</code>, todavía experimental, junta varios commits en uno sin abrir un rebase interactivo.</li><li><code>git status</code> sugiere <code>git merge --continue</code> cuando terminas de resolver un conflicto. <code>git commit</code> sigue funcionando.</li><li>El tutorial para empezar es nuevo y está pensado para hacerse en cerca de una hora. También es de Julia Evans.</li></ul></section>
+<section><h2>El arreglo del reflog</h2><p>Git guarda 90 días las entradas de los commits que siguen en tu rama y 30 días las de los que ya no están en ella. Con los plazos cambiados, <code>git gc</code> podía borrar a los 30 días lo que debía durar 90.</p>
+<p>Para saber si tenías plazos propios, ejecuta <code>git config --get-regexp &#x27;^gc\.reflog&#x27;</code>. Si no sale nada, usabas los de fábrica y te conviene actualizar.</p></section>
+<section><h2>Qué traerá Git 3.0</h2><ul class="puntos"><li>Los repositorios nuevos identificarán sus objetos con SHA-256 en vez de SHA-1.</li><li>Las ramas y etiquetas de los repositorios nuevos se guardarán en reftable, un formato binario.</li><li>La rama inicial se llamará <code>main</code>.</li><li>Hará falta Rust para compilar Git desde el código fuente.</li></ul><p>Antes saldrá la 2.99. Después, la 2.99.1 y la 3.0 se publicarán juntas y con los mismos arreglos, pero solo la 3.0 cambiará los valores de fábrica. Según GitLab, si todo va bien, la serie 2.99 tendrá soporte prolongado para quien necesite más tiempo.</p></section>
+<section class="importa"><h2>Por qué te importa si programas</h2><p>Si alguna vez rescataste un commit con <code>git reflog</code>, actualizar te devuelve el plazo previsto. Si habías configurado los plazos por tu cuenta, el fallo no te afectaba.</p>
+<p>Si mantienes herramientas que leen repositorios, pruébalas ya con SHA-256 y reftable. Las que dan por hecho SHA-1 o leen las ramas directamente del disco son las que pueden fallar.</p></section>
+<section class="dudas"><h2>Qué falta confirmar</h2><ul><li>La fecha de la 3.0 puede moverse. GitLab habla de la primavera boreal de 2027, y antes está prevista la 2.99.</li></ul></section></div>
+</article><aside class="lado" aria-label="Fuente y más noticias"><section><h2>La fuente</h2><a class="fuente" href="https://github.com/git/git/blob/master/Documentation/RelNotes/2.98.0.adoc">Proyecto Git<span>Notas de la versión 2.98</span></a><p>También consultamos:</p><ul class="otras-fuentes"><li><a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/">GitHub</a></li><li><a href="https://about.gitlab.com/blog/whats-new-in-git-2-98-0/">GitLab</a></li><li><a href="https://lwn.net/Articles/1115628/">LWN</a></li><li><a href="https://git-scm.com/docs/BreakingChanges">Cambios previstos para Git 3.0</a></li></ul></section>
+<section><h2>En el podcast</h2><p>Se comenta en el minuto <b>13:16</b> de «Más poderosa que ayer», el episodio del 22 de diciembre de 2026.</p></section>
+<section class="mas"><h2>Más noticias</h2><article class="nota "><picture><img src="../../imagenes/curl-2026-cuadro.jpg" width="760" height="760" alt="Torta de chocolate con velas del número 30 entre cables de red y equipos con luces" loading="lazy"></picture><div><h3><a href="../../noticias/curl-2026/index.html">El año de curl: una avalancha de avisos y más gente nueva que nunca</a></h3></div></article><article class="nota "><picture><img src="../../imagenes/claude-opus-sonnet-5-6-cuadro.jpg" width="760" height="760" alt="Una mano coloca una de las últimas piezas de un rompecabezas con un lago de montaña" loading="lazy"></picture><div><h3><a href="../../noticias/claude-opus-sonnet-5-6/index.html">Anthropic lanza Opus 5.6 y Sonnet 5.6, con la misma tarifa y más filtros</a></h3></div></article><article class="nota "><picture><img src="../../imagenes/claude-reinicio-uso-doble-cuadro.jpg" width="760" height="760" alt="Una mano sobre un reloj de arena recién volteado, junto a una computadora y luces de Navidad" loading="lazy"></picture><div><h3><a href="../../noticias/claude-reinicio-uso-doble/index.html">Claude da un reinicio de límites hasta el 24 de diciembre y uso doble hasta el 3 de enero</a></h3></div></article><article class="nota "><picture><img src="../../imagenes/openai-voyager-gpt-ada-cuadro.jpg" width="760" height="760" alt="Máquina de calcular antigua de bronce con una partitura escrita a mano apoyada delante" loading="lazy"></picture><div><h3><a href="../../noticias/openai-voyager-gpt-ada/index.html">OpenAI abre Voyager, un programa por selección, y estrena ahí GPT-Ada</a></h3></div></article></section></aside></main>
+<footer class="pie"><div class="ancho">
+<div><a class="logo" href="../../index.html" aria-label="CuyNoticias, portada"><span><b>Cuy</b> Noticias</span></a></div>
+<div><h2>Secciones</h2><ul><li><a href="../../seccion/inteligencia-artificial/index.html">Inteligencia artificial</a></li><li><a href="../../seccion/herramientas/index.html">Herramientas</a></li><li><a href="../../seccion/seguridad/index.html">Seguridad</a></li><li><a href="../../seccion/codigo-abierto/index.html" aria-current="page">Código abierto</a></li></ul></div>
+<div><h2>CuyCoders</h2><ul><li><a href="https://cuycoders.dev/">cuycoders.dev</a></li><li><a href="https://www.tiktok.com/@cuycoders">TikTok</a></li><li><a href="mailto:cuycoders@gmail.com">Avisar de un error</a></li></ul></div>
+</div></footer>
+<script>document.querySelectorAll('[data-vence]').forEach(function(x){if(Date.now()>=Date.parse(x.dataset.vence))x.hidden=!x.hidden})</script>
+</body>
+</html>

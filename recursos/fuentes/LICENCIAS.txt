@@ -1,0 +1,6 @@
+Fuente servida desde esta web, sin cambios, en su subconjunto latino (paquete de Fontsource):
+
+- Bricolage Grotesque, de Mathieu Triay. SIL Open Font License 1.1.
+  https://github.com/ateliertriay/bricolage
+
+Texto de la licencia OFL: https://openfontlicense.org

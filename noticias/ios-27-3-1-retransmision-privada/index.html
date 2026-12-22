@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS 27.3.1 cierra una fuga que había vuelto al iPhone y un fallo más serio · CuyNoticias</title>
+<meta name="description" content="Uno de los arreglos es para un fallo que pudo usarse en un ataque contra personas concretas. Conviene actualizar cuanto antes.">
+
+<meta name="theme-color" content="#1f45c4">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="CuyNoticias">
+<meta property="og:title" content="iOS 27.3.1 cierra una fuga que había vuelto al iPhone y un fallo más serio · CuyNoticias">
+<meta property="og:description" content="Uno de los arreglos es para un fallo que pudo usarse en un ataque contra personas concretas. Conviene actualizar cuanto antes.">
+<link rel="canonical" href="https://noticias.cuycoders.dev/noticias/ios-27-3-1-retransmision-privada/">
+<meta property="og:url" content="https://noticias.cuycoders.dev/noticias/ios-27-3-1-retransmision-privada/">
+<meta property="og:image" content="https://noticias.cuycoders.dev/imagenes/ios-27-3-1-retransmision-privada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../recursos/cuycoders-192.png">
+<link rel="stylesheet" href="../../recursos/estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header>
+<div class="cinta"><div class="ancho"><span>Martes 22 de diciembre de 2026</span><span><a href="https://cuycoders.dev/">Un proyecto de CuyCoders</a><a href="https://www.tiktok.com/@cuycoders">TikTok</a></span></div></div>
+<div class="ancho titulo"><a class="logo" href="../../index.html" aria-label="CuyNoticias, portada"><img src="../../recursos/cuycoders-192.png" width="192" height="192" alt=""><span><b>Cuy</b> Noticias</span></a><p>Programación e inteligencia artificial, con la fuente a la vista</p></div>
+</header>
+<nav class="menu" aria-label="Secciones"><div class="ancho"><ul><li><a href="../../index.html">Portada</a></li><li><a href="../../seccion/inteligencia-artificial/index.html">Inteligencia artificial</a></li><li><a href="../../seccion/herramientas/index.html">Herramientas</a></li><li><a href="../../seccion/seguridad/index.html" aria-current="page">Seguridad</a></li><li><a href="../../seccion/codigo-abierto/index.html">Código abierto</a></li><li><a href="../../index.html#podcast">Podcast</a></li></ul></div></nav>
+<main id="contenido" class="ancho articulo"><article>
+<p class="miga"><a href="../../index.html">Portada</a> / <a href="../../seccion/seguridad/index.html">Seguridad</a></p>
+<h1>iOS 27.3.1 cierra una fuga que había vuelto al iPhone y un fallo más serio</h1>
+<p class="bajada">Uno de los arreglos es para un fallo que pudo usarse en un ataque contra personas concretas. Conviene actualizar cuanto antes.</p>
+<div class="firma"><span>Por <b>CuyNoticias</b></span><span><time datetime="2026-12-21">21 de diciembre de 2026</time> · 2 min de lectura</span></div>
+<figure class="foto"><img src="../../imagenes/ios-27-3-1-retransmision-privada.jpg" width="1600" height="1000" alt="Teléfono con un candado en la pantalla, bajo un paraguas transparente en una calle con lluvia"><figcaption>Imagen generada con IA</figcaption></figure>
+<div class="cuerpo"><p>Apple publicó <span class="junto">iOS 27.3.1</span> con tres arreglos de seguridad. Uno cierra una fuga en Retransmisión privada, la función de iCloud+ que oculta tu dirección de internet a las páginas que visitas en Safari. Talal Haj Bakry y Tommy Mysk encontraron el problema en agosto y Apple lo corrigió ese mes, pero reapareció el 14 de diciembre con <span class="junto">iOS 27.3</span>.</p>
+<p>Otro arreglo es más urgente. Apple conoce un informe según el cual ese fallo pudo usarse en un ataque muy sofisticado contra personas concretas, en versiones anteriores a la 27.3. El tercero mejora la validación de certificados. La actualización es para el iPhone 11 y posteriores.</p>
+<section><h2>Los tres arreglos</h2><ul class="puntos"><li>Copias de seguridad (CVE-2026-145459). Una base de datos SQLite preparada con mala intención podía ejecutar código en el teléfono. Es el fallo que pudo usarse en un ataque. Lo reportaron Maddie Stone, de OpenAI, y Bill Marczak, de The Citizen Lab.</li><li>WebKit, el motor de Safari (CVE-2026-145443). Una página podía averiguar tu dirección de internet aunque tuvieras activada Retransmisión privada.</li><li>Certificados (CVE-2026-114015). Alguien con una posición privilegiada en la red podía interceptar el tráfico.</li></ul></section>
+<section><h2>Cómo actualizar</h2><ol class="puntos"><li>Haz una copia de seguridad y conecta el teléfono a la corriente y a una red Wi-Fi.</li><li>Entra en Configuración, General, Actualización de software.</li><li>Toca Descargar e instalar. Al terminar, comprueba que la versión sea la 27.3.1.</li></ol><p>El iPad tiene la misma actualización. Si usas una Mac, instala <span class="junto">macOS 27.3.1</span>, que también corrige el fallo de WebKit y el de los certificados.</p></section>
+<section><h2>Cómo volvió la fuga</h2><p>Retransmisión privada envía lo que haces en Safari por dos servidores, para que la página no vea tu dirección. El problema estaba en WebTransport, una tecnología para intercambiar datos rápido con un servidor.</p>
+<p><span class="junto">iOS 27.3</span> cambió la forma en que WebTransport usa los servidores intermediarios. Eso cerró otra fuga, que afectaba a navegadores Tor en el iPhone. Pero el tráfico volvió a saltarse Retransmisión privada, según contó Mysk.</p></section>
+<section><h2>Un fallo que no aparece en la lista</h2><p>Apple no menciona hotd0g, un fallo que se hizo público el 11 de diciembre. Permite que una aplicación lea y cambie archivos de otras. Quien lo publicó asegura que avisó a Apple en julio.</p>
+<p>No es un ataque a distancia: el código ya tiene que estar funcionando en el teléfono. El 17 de diciembre, The Next Web no tenía constancia de ataques confirmados. Mientras Apple no lo aclare, instala solo aplicaciones en las que confíes.</p></section>
+<section class="importa"><h2>Por qué te importa si programas</h2><p>Cuando un error arreglado vuelve por un cambio nuevo, se llama regresión. Le puede pasar a cualquier equipo.</p>
+<p>Ayuda dejar una prueba que falle si el error regresa. Y al arreglar algo, vale la pena preguntarse en qué otras ramas o copias está el mismo código.</p></section>
+<section class="dudas"><h2>Qué falta confirmar</h2><ul><li>Apple no explica por qué volvió la fuga. Los investigadores sospechan que parte del arreglo de agosto no llegó a la rama con los cambios nuevos, y aclaran que no lo han confirmado.</li><li>Apple tampoco dice quién estuvo detrás del posible ataque ni a quién iba dirigido.</li><li>No se sabe si la versión actual sigue expuesta a hotd0g. El aviso de Apple no lo dice.</li></ul></section></div>
+</article><aside class="lado" aria-label="Fuente y más noticias"><section><h2>La fuente</h2><a class="fuente" href="https://support.apple.com/en-us/150281">Apple<span>Contenido de seguridad de iOS 27.3.1</span></a><p>También consultamos:</p><ul class="otras-fuentes"><li><a href="https://thenextweb.com/news/ios-27-3-private-relay-ip-leak-hotd0g-zero-day">The Next Web</a></li><li><a href="https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126">The Register</a></li><li><a href="https://support.apple.com/en-us/148282">Apple, iOS 26.6.1</a></li><li><a href="https://support.apple.com/en-us/150285">Apple, macOS 27.3.1</a></li><li><a href="https://support.apple.com/es-lamr/118575">Apple, cómo actualizar</a></li></ul></section>
+<section><h2>En el podcast</h2><p>Se comenta en el minuto <b>08:47</b> de «Más poderosa que ayer», el episodio del 22 de diciembre de 2026.</p></section>
+<section class="mas"><h2>Más noticias</h2><article class="nota "><picture><img src="../../imagenes/claude-opus-sonnet-5-6-cuadro.jpg" width="760" height="760" alt="Una mano coloca una de las últimas piezas de un rompecabezas con un lago de montaña" loading="lazy"></picture><div><h3><a href="../../noticias/claude-opus-sonnet-5-6/index.html">Anthropic lanza Opus 5.6 y Sonnet 5.6, con la misma tarifa y más filtros</a></h3></div></article><article class="nota "><picture><img src="../../imagenes/claude-reinicio-uso-doble-cuadro.jpg" width="760" height="760" alt="Una mano sobre un reloj de arena recién volteado, junto a una computadora y luces de Navidad" loading="lazy"></picture><div><h3><a href="../../noticias/claude-reinicio-uso-doble/index.html">Claude da un reinicio de límites hasta el 24 de diciembre y uso doble hasta el 3 de enero</a></h3></div></article><article class="nota "><picture><img src="../../imagenes/openai-voyager-gpt-ada-cuadro.jpg" width="760" height="760" alt="Máquina de calcular antigua de bronce con una partitura escrita a mano apoyada delante" loading="lazy"></picture><div><h3><a href="../../noticias/openai-voyager-gpt-ada/index.html">OpenAI abre Voyager, un programa por selección, y estrena ahí GPT-Ada</a></h3></div></article><article class="nota "><picture><img src="../../imagenes/google-antigravity-movil-cuadro.jpg" width="760" height="760" alt="Persona en una panadería con un panetón en una mano y, en la otra, un teléfono con botones para aprobar o rechazar" loading="lazy"></picture><div><h3><a href="../../noticias/google-antigravity-movil/index.html">Google lleva Antigravity, su herramienta de agentes, a Android y iPhone</a></h3></div></article></section></aside></main>
+<footer class="pie"><div class="ancho">
+<div><a class="logo" href="../../index.html" aria-label="CuyNoticias, portada"><span><b>Cuy</b> Noticias</span></a></div>
+<div><h2>Secciones</h2><ul><li><a href="../../seccion/inteligencia-artificial/index.html">Inteligencia artificial</a></li><li><a href="../../seccion/herramientas/index.html">Herramientas</a></li><li><a href="../../seccion/seguridad/index.html" aria-current="page">Seguridad</a></li><li><a href="../../seccion/codigo-abierto/index.html">Código abierto</a></li></ul></div>
+<div><h2>CuyCoders</h2><ul><li><a href="https://cuycoders.dev/">cuycoders.dev</a></li><li><a href="https://www.tiktok.com/@cuycoders">TikTok</a></li><li><a href="mailto:cuycoders@gmail.com">Avisar de un error</a></li></ul></div>
+</div></footer>
+<script>document.querySelectorAll('[data-vence]').forEach(function(x){if(Date.now()>=Date.parse(x.dataset.vence))x.hidden=!x.hidden})</script>
+</body>
+</html>
